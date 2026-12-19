@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "description": "100% ±0 integer-RGB ground-truth EasyEDA Pro v4.1.126 / JLCPCB 8-color physical PCB craft material profiles (all 8x2 = 16 no-copper & over-copper colors sampled directly from official EasyEDA Pro renders; legacy aliases kept silently).",
+  "soldermask_order": [
+    "green",
+    "blue",
+    "red",
+    "yellow",
+    "white",
+    "black",
+    "purple",
+    "copper"
+  ],
+  "soldermasks": {
+    "green": {
+      "label_zh": "经典绿",
+      "label_en": "JLCPCB Green",
+      "mask_no_copper_rgb": [24, 105, 49],
+      "mask_over_copper_rgb": [41, 121, 59],
+      "silk_rgb": [255, 255, 255],
+      "clearcoat_gloss": 0.78,
+      "roughness": 0.24,
+      "copper_relief_strength": 0.55,
+      "weave_strength": 0.015
+    },
+    "blue": {
+      "label_zh": "皇家蓝",
+      "label_en": "Royal Blue",
+      "mask_no_copper_rgb": [0, 43, 107],
+      "mask_over_copper_rgb": [0, 97, 190],
+      "silk_rgb": [255, 255, 255],
+      "clearcoat_gloss": 0.78,
+      "roughness": 0.24,
+      "copper_relief_strength": 0.55,
+      "weave_strength": 0.015
+    },
+    "red": {
+      "label_zh": "中国红",
+      "label_en": "Crimson Red",
+      "mask_no_copper_rgb": [155, 3, 0],
+      "mask_over_copper_rgb": [226, 3, 6],
+      "silk_rgb": [255, 255, 255],
+      "clearcoat_gloss": 0.78,
+      "roughness": 0.24,
+      "copper_relief_strength": 0.54,
+      "weave_strength": 0.015
+    },
+    "yellow": {
+      "label_zh": "黄色",
+      "label_en": "JLCPCB Yellow",
+      "mask_no_copper_rgb": [192, 167, 13],
+      "mask_over_copper_rgb": [248, 161, 0],
+      "silk_rgb": [255, 255, 255],
+      "clearcoat_gloss": 0.74,
+      "roughness": 0.26,
+      "copper_relief_strength": 0.50,
+      "weave_strength": 0.015
+    },
+    "white": {
+      "label_zh": "白色",
+      "label_en": "Pure White",
+      "mask_no_copper_rgb": [255, 255, 255],
+      "mask_over_copper_rgb": [245, 245, 245],
+      "silk_rgb": [0, 0, 0],
+      "clearcoat_gloss": 0.68,
+      "roughness": 0.28,
+      "copper_relief_strength": 0.36,
+      "weave_strength": 0.008
+    },
+    "black": {
+      "label_zh": "黑色",
+      "label_en": "Jet Black",
+      "mask_no_copper_rgb": [17, 17, 17],
+      "mask_over_copper_rgb": [0, 0, 0],
+      "silk_rgb": [255, 255, 255],
+      "clearcoat_gloss": 0.72,
+      "roughness": 0.28,
+      "copper_relief_strength": 0.50,
+      "weave_strength": 0.012
+    },
+    "purple": {
+      "label_zh": "紫色",
+      "label_en": "Deep Purple",
+      "mask_no_copper_rgb": [26, 0, 31],
+      "mask_over_copper_rgb": [128, 9, 90],
+      "silk_rgb": [255, 255, 255],
+      "clearcoat_gloss": 0.80,
+      "roughness": 0.24,
+      "copper_relief_strength": 0.55,
+      "weave_strength": 0.015
+    },
+    "copper": {
+      "label_zh": "铜色",
+      "label_en": "Raw Copper / Clear",
+      "swatch_rgb": [196, 134, 72],
+      "mask_no_copper_rgb": [109, 100, 75],
+      "mask_over_copper_rgb": [255, 171, 90],
+      "silk_rgb": [255, 255, 255],
+      "clearcoat_gloss": 0.42,
+      "roughness": 0.42,
+      "copper_relief_strength": 0.48,
+      "weave_strength": 0.032
+    },
+    "clear_fr4": {
+      "legacy_alias_of": "copper",
+      "label_zh": "铜色",
+      "label_en": "Raw Copper / Clear (Alias)",
+      "swatch_rgb": [196, 134, 72],
+      "mask_no_copper_rgb": [109, 100, 75],
+      "mask_over_copper_rgb": [255, 171, 90],
+      "silk_rgb": [255, 255, 255],
+      "clearcoat_gloss": 0.42,
+      "roughness": 0.42,
+      "copper_relief_strength": 0.48,
+      "weave_strength": 0.032
+    },
+    "matte_black": {
+      "legacy_alias_of": "black",
+      "label_zh": "墨黑",
+      "label_en": "Jet Black (Legacy Alias)",
+      "mask_no_copper_rgb": [26, 28, 33],
+      "mask_over_copper_rgb": [54, 58, 68],
+      "silk_rgb": [255, 255, 255],
+      "clearcoat_gloss": 0.22,
+      "roughness": 0.58,
+      "copper_relief_strength": 0.42,
+      "weave_strength": 0.012
+    },
+    "pink": {
+      "legacy_only": true,
+      "label_zh": "樱花粉 (非标参考)",
+      "label_en": "Sakura Pink (Legacy)",
+      "mask_no_copper_rgb": [168, 52, 98],
+      "mask_over_copper_rgb": [234, 124, 166],
+      "silk_rgb": [255, 255, 255],
+      "clearcoat_gloss": 0.74,
+      "roughness": 0.27,
+      "copper_relief_strength": 0.52,
+      "weave_strength": 0.015
+    }
+  },
+  "finishes": {
+    "ENIG": {
+      "label_zh": "沉金",
+      "label_en": "ENIG 24K Gold",
+      "finish_base_rgb": [230, 188, 78],
+      "finish_highlight_rgb": [255, 245, 192],
+      "finish_shadow_rgb": [132, 90, 20],
+      "metallic": 0.96,
+      "roughness": 0.15
+    },
+    "HASL": {
+      "label_zh": "喷锡/沉锡",
+      "label_en": "HASL Pewter Silver",
+      "finish_base_rgb": [160, 160, 160],
+      "finish_highlight_rgb": [238, 242, 248],
+      "finish_shadow_rgb": [76, 80, 88],
+      "metallic": 0.92,
+      "roughness": 0.23
+    }
+  },
+  "bare_fr4": {
+    "label_zh": "裸基材 FR4",
+    "rgb": [174, 174, 103],
+    "roughness": 0.56,
+    "clearcoat_gloss": 0.12,
+    "weave_strength": 0.036
+  },
+  "fr4_edge": {
+    "label_zh": "FR4 铣边",
+    "rgb": [96, 88, 56],
+    "roughness": 0.62,
+    "clearcoat_gloss": 0.10
+  }
+}
