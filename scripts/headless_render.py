@@ -1247,7 +1247,7 @@ def render_colorway_matrix(
     font_en = _load_cjk_font(12)
 
     fin_lbl = materials["finishes"][finish]["label_zh"]
-    draw.text((pad + 4, 14), f"{project_name} · 嘉立创 {len(order)} 色标准阻焊实测配色矩阵 (与立创EDA 1:1)", fill=(242, 246, 252), font=font_title)
+    draw.text((pad + 4, 14), f"{project_name} · 在线打板平台 {len(order)} 色标准阻焊实测配色矩阵 (与立创EDA 1:1)", fill=(242, 246, 252), font=font_title)
     draw.text((pad + 4, 44), f"表面工艺：{fin_lbl} ({finish})  |  1.6mm FR-4  |  EasyEDA Pro v4.1.126 像素级校准 (仅含可真实打样色)", fill=(154, 168, 192), font=font_sub)
 
     for idx, sm_key in enumerate(order):

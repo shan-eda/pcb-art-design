@@ -1638,7 +1638,7 @@ def main(argv: list[str] | None = None) -> int:
             preview_dir=preview_dir,
         )
         push_res["order_pack"] = pack_manifest.get("outputs")
-        print(f"  Order Pack:     {order_pack_dir} (嘉立创下单指南.html | 嘉立创下单参数卡.md | order_manifest.json)")
+        print(f"  Order Pack:     {order_pack_dir} (PCB下单指南.html | PCB下单参数卡.md | order_manifest.json)")
 
     if args.json_out:
         jp = Path(args.json_out).resolve()

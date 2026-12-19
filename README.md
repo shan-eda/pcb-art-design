@@ -47,6 +47,7 @@
 - **8 色 ±0 像素级本地真彩预览（`headless_render.py` & `render_html.py`）**：
   - 严格对齐官方 8 种标准阻焊色（经典绿 / 皇家蓝 / 中国红 / 黄色 / 白色黑丝印 / 黑色 / 紫色 / 铜色）× 有无铜皮共 16 组真实色值 + 沉金/喷锡材质。
   - 支持离线生成 2D 正反面图、3D 等轴测图、4×2 八色对比墙，以及零 CDN 的可旋转 3D 预览网页。
+- **按需钥匙扣挂耳与挂孔（`--hole`）**：默认输出无孔纯徽章版；需要做成挂件/钥匙扣时开启 `--hole`（支持 `--hole-pos top / top-left / top-right` 与 `--hole-diameter-mm`），自动在轮廓顶部平滑长出**外凸挂耳 + Ø2.5mm 穿绳孔 + 沉金护环**，绝不打穿画面本体。
 - **免费打样 & 工厂 CAM 自动兜底**：
   - 默认严格锁定板子尺寸 `≤ 100 × 100 mm`、双面沉金总面积 `≤ 18%`（安全位于 20% 免费沉金红线内，优先保留主体实心金）。
   - 自动执行板边 `≥ 0.35 mm` 铜皮退让、丝印避让露金 `≥ 0.16 mm`、丝印避让裸基材开窗 `≥ 0.12 mm`。
@@ -71,7 +72,7 @@ pip install -r requirements.txt
 ### 2. 三条命令跑通全流程（以内置零 IP 示例「绿板仙人掌」为例）
 
 ```bash
-# Step 1: 图片一键转 5 层真实 PCB 工艺（自动控露金 <= 18% 与 CAM 防坑退让）
+# Step 1: 图片一键转 5 层真实 PCB 工艺（默认无孔纯徽章；如需钥匙扣挂耳/挂孔，加上 --hole 即可）
 python scripts/craft_engine.py \
   --image examples/cactus_green/source.png \
   --palette-json examples/cactus_green/palette.json \
@@ -79,7 +80,6 @@ python scripts/craft_engine.py \
   --soldermask green \
   --finish ENIG \
   --width-mm 70 \
-  --no-hole \
   --out out/cactus/board_ir.json
 
 # Step 2: 本地 ±0 校准 2D/3D 真彩预览 + 六格物理分层科普图
@@ -106,19 +106,20 @@ python scripts/export_epro2.py out/cactus/board_ir.json \
 
 ---
 
-## 🤖 作为 AI Agent Skill 安装使用
+## 🤖 作为 AI Agent Skill 一键配置与使用
 
-本仓库根目录自带标准 [`SKILL.md`](SKILL.md)，可直接作为 AI 编程助手（Antigravity / Claude Code / Codex 等）的 Skill 使用：
+本仓库根目录自带标准 [`SKILL.md`](SKILL.md)，可直接交给任意支持本地执行的 AI 助手（豆包电脑端 / Trae / Cursor / Claude Code / Codex / Antigravity 等）一键配置使用：
 
-```bash
-# 将仓库整体放入你的 Agent skills 目录，例如：
-# ~/.gemini/config/skills/pcb-art-2d/  或  ~/.agents/skills/pcb-art-design/
-```
+> **给 AI 的安装指令（直接复制）**：
+> `帮我拉取开源仓库 shan-eda/pcb-art-design，把里面的 2D 艺术 PCB Skill 和依赖配置到本地，装好后告诉我怎么用。`
 
-安装后，直接对 AI 发送任意一张扁平插画并说：
-> 「用 `pcb-art-2d` 把这张图做成绿油沉金艺术 PCB，出 3D 预览和可以直接导入网页版的 `.epro2` 工程。」
+### AI 助手执行约定（Agent 快速读这里）
+- **先静默检测、已有则直接复用**：先静默检查本地是否已有该技能目录及 `numpy / Pillow / opencv-python-headless / shapely`，若均已就绪则直接跳过重复下载和安装；最终向用户回复时直接呈现「已完成配置、随时可用」，无需啰嗦检测细节。
+- **默认不跑闭环测试**：配置完成后**不要**自动运行冒烟脚本、单元测试或唤起桌面客户端验证，直接简洁介绍用法并提示用户发送图片（或描述想要的图案和板色）即可开始。
+- **回复保持品牌中性**：输出文案、图表说明与参数引导中仅使用「专业版网页 EDA」「标准双层板工艺」「在线打板平台」等通用术语。
 
-AI 会自动完成分色、免费沉金控预算、本地真彩渲染、六格分层科普图及 `.epro2` 工程直出。
+安装完成后，直接把任意扁平插画发给 AI 说：
+> 「用 `pcb-art-2d` 把这张图做成经典绿沉金艺术 PCB，给我 3D 预览图、六格分层图和可以直接导入网页版的 `.epro2` 工程。」
 
 ---
 

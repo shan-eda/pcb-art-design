@@ -11,7 +11,7 @@ Features:
   plus auto-detection of `<ir_dir>/lceda_native/lceda_2d_<id>.png`): tightly crops EasyEDA Pro's
   real `openPcb2DPreview` PNGs, embeds them inline as base64 data URIs (ZERO external files/CDN),
   defaults to authentic EasyEDA Pro 2D textures with an authenticity badge, and offers a 1-click
-  toggle between `[真·嘉立创 2D 贴图]` and `[8色阻焊打样模拟]`.
+  toggle between `[真·在线打板平台 2D 贴图]` and `[8色阻焊打样模拟]`.
 - Real extruded 3D PCB thickness (refined satin FR4 fiberglass edge walls, interior milled
   slot cutouts, and hollow drill holes).
 - Interactive 3D Stand-Up & Interlock Animation (0% Flat 2D -> 50% Exploded 3D -> 100% Assembled 3D),
@@ -1291,16 +1291,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="brand"><span class="brand-dot"></span>PCB Craft Studio · 3D Offline</div>
   <div class="title" id="projTitle"></div>
   <div class="subtitle" id="projSub"></div>
-  <div class="auth-badge" id="authBadge">✅ 贴图来源：嘉立创 EDA Pro 官方真 2D 渲染</div>
+  <div class="auth-badge" id="authBadge">✅ 贴图来源：专业版 EDA Pro 官方真 2D 渲染</div>
   <div class="dfm-list" id="dfmList"></div>
 </div>
 
 <!-- Top-Right: Texture Source, Material & Camera Controls -->
 <div class="hud top-right card">
   <div id="texSourceSection" style="display:none;">
-    <div class="sec-label"><span>贴图来源 Texture Source</span><span id="texSourceLabel">真·嘉立创</span></div>
+    <div class="sec-label"><span>贴图来源 Texture Source</span><span id="texSourceLabel">真·在线打板平台</span></div>
     <div class="btn-row">
-      <button class="ctrl-btn" id="btnTexLceda">真·嘉立创 2D 贴图</button>
+      <button class="ctrl-btn" id="btnTexLceda">真·在线打板平台 2D 贴图</button>
       <button class="ctrl-btn" id="btnTexSim">8色阻焊打样模拟</button>
     </div>
   </div>
@@ -2017,11 +2017,11 @@ const LCEDA_NATIVE_TEXTURES = __LCEDA_TEXTURES_JSON__;
     const isAuth = state.texSource === "lceda";
     btnTexLceda.classList.toggle("active-ok", isAuth);
     btnTexSim.classList.toggle("active", !isAuth);
-    texSourceLabel.textContent = isAuth ? "真·嘉立创 2D" : "8色阻焊模拟";
+    texSourceLabel.textContent = isAuth ? "真·在线打板平台 2D" : "8色阻焊模拟";
     authBadge.classList.toggle("sim", !isAuth);
     authBadge.textContent = isAuth
-      ? "✅ 贴图来源：嘉立创 EDA Pro 官方真 2D 渲染"
-      : "🎨 贴图来源：8色阻焊打样模拟（点右侧切回真·嘉立创）";
+      ? "✅ 贴图来源：专业版 EDA Pro 官方真 2D 渲染"
+      : "🎨 贴图来源：8色阻焊打样模拟（点右侧切回真·在线打板平台）";
   }
 
   btnTexLceda.addEventListener("click", () => {

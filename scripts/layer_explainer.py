@@ -267,7 +267,7 @@ def build_explainer(
             "以上 4 个物理工艺层在工厂叠压出真板",
             p6,
             [("阻焊", dark_rgb), ("盖铜", light_rgb), ("基材", bare_rgb), ("金属", metal_rgb), ("丝印", silk_rgb)],
-            f"嘉立创标准工艺 · 100% 可打板",
+            f"标准双层板工艺 · 100% 可打板",
         ),
     ]
 

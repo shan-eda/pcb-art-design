@@ -7,8 +7,8 @@ native 2D/3D preview PNGs) into a turnkey, mistake-proof JLCPCB ordering folder:
      checked for valid `PK` ZIP structure and required Gerber layers
      (`.GTL`, `.GBL`, `.GTS`, `.GBS`, `.GTO`, `.GKO`; plus `.DRL` when holes exist).
   2. `order_manifest.json` — machine-readable per-board fabrication checklist & metrics.
-  3. `嘉立创下单参数卡.md` — concise Markdown checkout sheet with real-world gotcha callouts.
-  4. `嘉立创下单指南.html` — zero-CDN offline dark/gold studio card UI matching
+  3. `PCB下单参数卡.md` — concise Markdown checkout sheet with real-world gotcha callouts.
+  4. `PCB下单指南.html` — zero-CDN offline dark/gold studio card UI matching
      `preview_3d.html`, with embedded preview thumbnails and 1-click Copy buttons.
 
 Usage:
@@ -207,7 +207,7 @@ def _build_markdown(manifest: dict[str, Any]) -> str:
     thick = mfg["thickness_mm"]
 
     lines: list[str] = [
-        f"# 嘉立创 PCB 下单参数卡 — {proj}",
+        f"# 在线打板平台 PCB 下单参数卡 — {proj}",
         "",
         f"> 生成工具：**PCB Craft Studio** · 纯工艺/机械艺术 PCB（无电子器件，无需 SMT 贴片）  ",
         f"> 官方上传入口：<https://www.jlc.com/>（请由本人手动上传 Gerber ZIP 并核对价格后下单支付，本工具不执行任何自动扣款）",
@@ -239,7 +239,7 @@ def _build_markdown(manifest: dict[str, Any]) -> str:
         ])
     lines.extend([
         "4. **【表面工艺与沉金省钱提示】**  ",
-        "   - **首选沉金（ENIG）**：质感如 24K 徽章；嘉立创免费沉金要求正反总露铜沉金面积 `≤ 20%`，下方每块板均已自动实测通过。  ",
+        "   - **首选沉金（ENIG）**：质感如 24K 徽章；在线打板平台免费沉金要求正反总露铜沉金面积 `≤ 20%`，下方每块板均已自动实测通过。  ",
         "   - **0 元省钱平替（无铅喷锡 HASL）**：银白金属光泽，几乎全阻焊色通吃免费打样券。",
         "5. **【免费确认生产稿】**  ",
         "   - 下单时强烈建议勾选免费的 **「需要确认生产稿」**，在工厂出图后最后一眼核对异形外框、插槽与丝印位置。",
@@ -259,7 +259,7 @@ def _build_markdown(manifest: dict[str, Any]) -> str:
             "",
             f"- **上传文件**：`{b['gerber_filename']}`（`{b['gerber_check']['size_bytes']:,}` bytes，已校验图层：`{layers_str}`）",
             "",
-            "| 嘉立创下单项 | 推荐填写值 | 校验 / 避坑说明 |",
+            "| 在线打板平台下单项 | 推荐填写值 | 校验 / 避坑说明 |",
             "| :--- | :--- | :--- |",
             "| 板材类型 | **FR-4** | 标准玻纤板 |",
             "| 板子层数 | **2 层** | 双面艺术工艺板 |",
@@ -314,7 +314,7 @@ def _build_html(manifest: dict[str, Any], thumb_map: dict[str, dict[str, str]]) 
         bid = b["id"]
         thumbs = thumb_map.get(bid, {})
         thumb_imgs = []
-        for label, key in (("嘉立创真 2D", "lceda_2d"), ("嘉立创真 3D", "lceda_3d"), ("3D 成品预览", "iso")):
+        for label, key in (("在线打板平台真 2D", "lceda_2d"), ("在线打板平台真 3D", "lceda_3d"), ("3D 成品预览", "iso")):
             if key in thumbs:
                 thumb_imgs.append(
                     f'<figure class="thumb-item">'
@@ -360,7 +360,7 @@ def _build_html(manifest: dict[str, Any], thumb_map: dict[str, dict[str, str]]) 
 
         <table class="param-table">
           <thead>
-            <tr><th>嘉立创下单项</th><th>直接按此勾选</th><th>避坑 / 校验说明</th></tr>
+            <tr><th>在线打板平台下单项</th><th>直接按此勾选</th><th>避坑 / 校验说明</th></tr>
           </thead>
           <tbody>
             <tr><td>板材 / 层数</td><td><strong>FR-4 · 2 层</strong></td><td>标准双面玻纤工艺板</td></tr>
@@ -405,7 +405,7 @@ def _build_html(manifest: dict[str, Any], thumb_map: dict[str, dict[str, str]]) 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>嘉立创下单指南 — {html.escape(proj)}</title>
+  <title>PCB下单指南 — {html.escape(proj)}</title>
   <style>
     :root {{
       --bg: #0e121a;
@@ -620,10 +620,10 @@ def _build_html(manifest: dict[str, Any], thumb_map: dict[str, dict[str, str]]) 
   <div class="wrap">
     <header>
       <div>
-        <h1>🏭 嘉立创 PCB 打样下单指南 — {html.escape(proj)}</h1>
+        <h1>🏭 在线打板平台 PCB 打样下单指南 — {html.escape(proj)}</h1>
         <p>PCB Craft Studio 纯工艺/机械艺术 PCB · 共 {len(boards)} 块板 · 零外部依赖离线版（请本人手动上传 Gerber 并确认下单）</p>
       </div>
-      <a class="portal-btn" href="https://www.jlc.com/" target="_blank" rel="noopener noreferrer">前往嘉立创下单页 ↗</a>
+      <a class="portal-btn" href="https://www.jlc.com/" target="_blank" rel="noopener noreferrer">前往在线打板平台下单页 ↗</a>
     </header>
 
     <div class="alert-box alert-danger">
@@ -642,7 +642,7 @@ def _build_html(manifest: dict[str, Any], thumb_map: dict[str, dict[str, str]]) 
 
     {assembly_section}
 
-    <footer>PCB Craft Studio · Clean-Room MIT · 所有 Gerber 均已完成 PK ZIP 与关键层完整性校验 · 本工具不自动支付，请核对嘉立创生产稿后再投产</footer>
+    <footer>PCB Craft Studio · Clean-Room MIT · 所有 Gerber 均已完成 PK ZIP 与关键层完整性校验 · 本工具不自动支付，请核对在线打板平台生产稿后再投产</footer>
   </div>
 
   <script>
@@ -781,10 +781,10 @@ def build_order_pack(
     manifest_path = out_dir / "order_manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    md_path = out_dir / "嘉立创下单参数卡.md"
+    md_path = out_dir / "PCB下单参数卡.md"
     md_path.write_text(_build_markdown(manifest), encoding="utf-8")
 
-    html_path = out_dir / "嘉立创下单指南.html"
+    html_path = out_dir / "PCB下单指南.html"
     html_path.write_text(_build_html(manifest, thumb_map), encoding="utf-8")
 
     manifest["outputs"] = {
@@ -819,7 +819,7 @@ def main(argv: list[str] | None = None) -> int:
             f"  - [{b['order_index']:02d}] {b['id']}: {b['gerber_filename']} "
             f"({b['width_mm']}x{b['height_mm']}mm, ENIG {b['total_gold_pct']}%, layers={b['gerber_check']['present_exts']})"
         )
-    print(f"  Files:    order_manifest.json | 嘉立创下单参数卡.md | 嘉立创下单指南.html")
+    print(f"  Files:    order_manifest.json | PCB下单参数卡.md | PCB下单指南.html")
     return 0
 
 

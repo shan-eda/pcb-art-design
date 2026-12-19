@@ -1090,8 +1090,9 @@ def build_from_image(
     soldermask: str = "matte_black",
     finish: str = "ENIG",
     target_gold_pct: float = 18.0,
-    add_hole: bool = True,
-    hole_diameter_mm: float = 3.0,
+    add_hole: bool = False,
+    hole_diameter_mm: float = 2.5,
+    hole_pos: str = "top",
     back_mode: str = "mirror_outline",
     palette_json: str | Path | None = None,
     preserve_lineart: bool = False,
@@ -1320,37 +1321,70 @@ def build_from_image(
     top_bare = _vec(bare_mask, delicate=False)
     top_silk = _vec(silk_mask, delicate=True)
 
-    # Optional hanging hole near top-center (auto-adds sturdy jewelry bail on pointed tops like star toppers!)
+    # Optional keychain hanging ear / jewelry bail (default OFF unless --hole is requested).
+    # Protrudes cleanly from the top contour so the hole NEVER punches through the artwork face!
     holes_spec = []
     if add_hole:
         r_hole = hole_diameter_mm / 2.0
-        top_band = outline_poly.intersection(
-            Polygon([(0, bh - 9.0), (bw, bh - 9.0), (bw, bh + 1.0), (0, bh + 1.0)])
-        )
-        cx_h = float(top_band.centroid.x) if not top_band.is_empty else bw * 0.5
-        cy_h = bh - max(4.2, hole_diameter_mm * 1.15)
-        hole_pad_needed = Point(cx_h, cy_h).buffer(r_hole + 1.8, resolution=24)
-        if not outline_poly.contains(hole_pad_needed):
-            bail_r = r_hole + 2.35
-            max_cy = max(bh - bail_r + 1.0, 99.5 - bail_r)
-            cy_h = min(bh + 0.8, max_cy)
-            bail = Point(cx_h, cy_h).buffer(bail_r, resolution=32)
-            outline_poly = (
-                unary_union([outline_poly, bail])
-                .buffer(0.9, resolution=16, join_style=1)
-                .buffer(-0.9, resolution=16, join_style=1)
+        bail_r = r_hole + 2.25
+        if hole_pos == "top-left":
+            x_frac = 0.28
+        elif hole_pos == "top-right":
+            x_frac = 0.72
+        else:
+            x_frac = 0.50
+        minx_o, miny_o, maxx_o, maxy_o = outline_poly.bounds
+        bw_o = maxx_o - minx_o
+        bh_o = maxy_o - miny_o
+
+        if bh_o + bail_r * 1.45 > 99.4:
+            shrink = (99.4 - bail_r * 1.45) / max(bh_o, 1e-3)
+            outline_poly = shp_scale(outline_poly, xfact=shrink, yfact=shrink, origin=(0.0, 0.0))
+            top_copper = shp_scale(top_copper, xfact=shrink, yfact=shrink, origin=(0.0, 0.0))
+            top_gold = shp_scale(top_gold, xfact=shrink, yfact=shrink, origin=(0.0, 0.0))
+            top_bare = shp_scale(top_bare, xfact=shrink, yfact=shrink, origin=(0.0, 0.0))
+            top_silk = shp_scale(top_silk, xfact=shrink, yfact=shrink, origin=(0.0, 0.0))
+            minx_o, miny_o, maxx_o, maxy_o = outline_poly.bounds
+            bw_o = maxx_o - minx_o
+            bh_o = maxy_o - miny_o
+
+        if hole_pos == "top":
+            top_band = outline_poly.intersection(
+                Polygon([(minx_o, maxy_o - 9.0), (maxx_o, maxy_o - 9.0), (maxx_o, maxy_o + 1.0), (minx_o, maxy_o + 1.0)])
             )
-            if isinstance(outline_poly, MultiPolygon):
-                outline_poly = max(outline_poly.geoms, key=lambda p: p.area)
-            outline_poly = Polygon(outline_poly.exterior).simplify(0.08, preserve_topology=True).buffer(0)
-            bw = round(outline_poly.bounds[2] - outline_poly.bounds[0], 2)
-            bh = round(outline_poly.bounds[3] - outline_poly.bounds[1], 2)
+            cx_h = float(top_band.centroid.x) if not top_band.is_empty else (minx_o + bw_o * 0.5)
+        else:
+            cx_h = minx_o + bw_o * x_frac
+
+        strip = outline_poly.intersection(
+            Polygon([(cx_h - 2.2, miny_o - 1.0), (cx_h + 2.2, miny_o - 1.0), (cx_h + 2.2, maxy_o + 1.0), (cx_h - 2.2, maxy_o + 1.0)])
+        )
+        local_top_y = float(strip.bounds[3]) if not strip.is_empty else maxy_o
+        cy_h = min(local_top_y + r_hole + 0.55, 99.4 - bail_r)
+
+        bail = Point(cx_h, cy_h).buffer(bail_r, resolution=32)
+        stem = Polygon([
+            (cx_h - bail_r * 0.82, max(miny_o + 1.0, local_top_y - 3.0)),
+            (cx_h + bail_r * 0.82, max(miny_o + 1.0, local_top_y - 3.0)),
+            (cx_h + bail_r * 0.82, cy_h),
+            (cx_h - bail_r * 0.82, cy_h),
+        ])
+        outline_poly = (
+            unary_union([outline_poly, bail, stem])
+            .buffer(1.1, resolution=16, join_style=1)
+            .buffer(-1.1, resolution=16, join_style=1)
+        )
+        if isinstance(outline_poly, MultiPolygon):
+            outline_poly = max(outline_poly.geoms, key=lambda p: p.area)
+        outline_poly = Polygon(outline_poly.exterior).simplify(0.08, preserve_topology=True).buffer(0)
+        bw = round(outline_poly.bounds[2] - outline_poly.bounds[0], 2)
+        bh = round(outline_poly.bounds[3] - outline_poly.bounds[1], 2)
         holes_spec.append({
             "cx": round(cx_h, 2),
             "cy": round(cy_h, 2),
             "diameter_mm": round(hole_diameter_mm, 2),
             "plated": False,
-            "gold_ring_mm": 0.9,
+            "gold_ring_mm": 0.85,
         })
 
     # Back-side generation
@@ -1594,8 +1628,10 @@ def main():
     parser.add_argument("--finish", choices=list(FINISH_PRESETS.keys()), default="ENIG")
     parser.add_argument("--target-gold-pct", type=float, default=18.0, help="Max double-sided exposed gold %% budget")
     hole_group = parser.add_mutually_exclusive_group()
-    hole_group.add_argument("--no-hole", action="store_true", help="Disable auto hanging hole in --image mode")
-    hole_group.add_argument("--hole", action="store_true", help="Enable auto hanging hole in --image mode (default)")
+    hole_group.add_argument("--no-hole", action="store_true", help="Disable hanging ear/hole in --image mode (default)")
+    hole_group.add_argument("--hole", action="store_true", help="Add keychain hanging ear + NPTH hole + gold ring in --image mode")
+    parser.add_argument("--hole-diameter-mm", type=float, default=2.5, help="Hanging hole diameter in mm when --hole is set (default 2.5)")
+    parser.add_argument("--hole-pos", choices=["top", "top-left", "top-right"], default="top", help="Hanging ear position when --hole is set (default top)")
     parser.add_argument("--back-mode", choices=["mirror_outline", "full_mirror", "none"], default="mirror_outline")
     parser.add_argument("--palette-json", type=str, default=None, help="Optional JSON mapping craft layers to RGB/hex swatches")
     parser.add_argument("--preserve-lineart", action="store_true", help="Carve dark watercolor/ink crease valleys into soldermask & rescue fine calligraphy")
@@ -1613,7 +1649,9 @@ def main():
             soldermask=args.soldermask,
             finish=args.finish,
             target_gold_pct=args.target_gold_pct,
-            add_hole=not args.no_hole,
+            add_hole=bool(args.hole),
+            hole_diameter_mm=args.hole_diameter_mm,
+            hole_pos=args.hole_pos,
             back_mode=args.back_mode,
             palette_json=args.palette_json,
             preserve_lineart=args.preserve_lineart,

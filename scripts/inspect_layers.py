@@ -4,7 +4,7 @@ PCB Craft Studio — 5-Layer Physical Breakdown Visualizer & Honest JLCPCB DFM L
 Produces:
   1. A crisp 5-panel physical layer breakdown PNG:
        [1. GTL 顶层铜皮] | [2. GTS 顶层阻焊开窗] | [3. GTO 顶层白丝印 + 书法放大] |
-       [4. 裸基材区 (仅开窗无铜)] | [5. 嘉立创官方真实 2D 合成]
+       [4. 裸基材区 (仅开窗无铜)] | [5. 专业版官方真实 2D 合成]
   2. Transparent, un-sugarcoated JLCPCB DFM manufacturability metrics (exact distance-transform
      stroke widths & polygon inscribed diameters at 25 µm resolution):
        - top_silk (overall + zoomed calligraphy card ROI) vs JLCPCB 0.15 mm silkscreen limit
@@ -384,7 +384,7 @@ def main() -> int:
         ("2. GTS 阻焊开窗", f"沉金+裸FR4开窗 {c_bridges['opening_count']}处 (<0.15mm桥:{c_bridges['pairs_closer_than_015mm']})", p2_gts),
         ("3. GTO 白丝印 + 书法放大", f"书法中位宽 {c_silk_card['median_comp_width_mm']}mm (脊线中位 {c_silk_card['ridge_median_mm']}mm)", p3_gto),
         ("4. 裸基材区 (无铜开窗)", f"叶/蕨类 {c_bare['component_count']}块 (中位宽 {c_bare['median_comp_width_mm']}mm)", p4_bare),
-        ("5. 嘉立创官方真实 2D", "EasyEDA Pro v4.1.126 Native 2D (DRC=0)", p5_lceda),
+        ("5. 专业版官方真实 2D", "EasyEDA Pro v4.1.126 Native 2D (DRC=0)", p5_lceda),
     ]
 
     top_y = margin + header_h
