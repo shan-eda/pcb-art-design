@@ -98,11 +98,16 @@ python scripts/export_epro2.py out/cactus/board_ir.json \
   --soldermask green --finish ENIG --title Cactus_Green
 ```
 
-### 3. 网页导入与打板（零客户端、零插件）
+### 3. 网页导入与打板（零客户端、零插件，通用 4 项配置）
 
-1. 打开专业版网页编辑器（`文件 → 导入`）直接拖入生成的 `Cactus_Green.epro2`（也可以先直接拿仓库里现成的 `examples/cactus_green/cactus_green.epro2` 或 `examples/coffee_white/coffee_white.epro2` 体验）；
-2. 在线查看 2D / 3D 效果并检查 DRC（预期 `0` 错误）；
-3. 导出生产文件下单时，按需勾选对应阻焊色、**沉金工艺**、**指定位置加客编**（会自动替换背面的 `JLCJLCJLCJLC`，正面干干净净）以及免费的 **确认生产稿**。
+1. 打开专业版网页编辑器并完成注册/登录：https://pro.lceda.cn/editor
+2. 点击顶部「**文件 → 导入**」，拖入生成的 `Cactus_Green.epro2`（也可先直接拿 `examples/cactus_green/cactus_green.epro2` 或 `examples/coffee_white/coffee_white.epro2` 体验）；
+3. 点击「**下单 → PCB 下单**」（系统会自动跳转下单与领券页面），层数/尺寸/板厚/铜厚/数量等全部保持默认，只需核对 **4 项配置**：
+   - **阻焊颜色**：选对应板色（绿色 / 蓝色 / 白色 / 黑色 / 红色 / 黄色 / 紫色 / 铜色；丝印色自动匹配）
+   - **焊盘喷镀**：选 **沉金**（或喷锡）
+   - **客编位置**：选 **指定位置加客编**（背面已自动预留 `JLCJLCJLCJLC`，正面不印字）
+   - **确认生产稿**：选 **需要**（免费，投产前可核对仿真图）
+4. 提交订单前勾选可用打样券即可。
 
 ---
 
